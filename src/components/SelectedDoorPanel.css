@@ -1,0 +1,670 @@
+@import url('https://cdn.jsdelivr.net/npm/@photo-sphere-viewer/core@5/index.css');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@300;400;500&display=swap');
+
+/* ═══════════════════════════════════════
+   PANEL
+═══════════════════════════════════════ */
+.sdp-panel {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    z-index: 20;
+    width: 302px;
+    padding: 18px;
+    border-radius: 18px;
+    background: rgba(8, 12, 22, 0.72);
+    backdrop-filter: blur(28px);
+    -webkit-backdrop-filter: blur(28px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45), 0 0 0 0.5px rgba(255, 255, 255, 0.05) inset;
+    color: #fff;
+    animation: sdp-in 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    font-family: 'DM Sans', sans-serif;
+}
+
+@keyframes sdp-in {
+    from {
+        opacity: 0;
+        transform: translateY(-8px) scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.sdp-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+
+.sdp-floor-badge {
+    font-size: 10px;
+    font-weight: 500;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: rgba(59, 130, 246, 0.2);
+    border: 1px solid rgba(59, 130, 246, 0.35);
+    color: #93c5fd;
+    letter-spacing: 0.04em;
+}
+
+.sdp-close {
+    width: 26px;
+    height: 26px;
+    border-radius: 7px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    background: rgba(255, 255, 255, 0.07);
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 11px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    transition: background 0.15s, color 0.15s;
+}
+
+.sdp-close:hover {
+    background: rgba(255, 255, 255, 0.15);
+    color: #fff;
+}
+
+.sdp-unit-name {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    margin-bottom: 6px;
+    line-height: 1.15;
+}
+
+.sdp-status-row {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 14px;
+}
+
+.sdp-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.sdp-status-label {
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.sdp-specs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+    margin-bottom: 14px;
+}
+
+.sdp-spec {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 10px;
+    padding: 9px 11px;
+}
+
+.sdp-spec-val {
+    font-size: 13px;
+    font-weight: 500;
+    color: #fff;
+    margin-bottom: 2px;
+}
+
+.sdp-spec-key {
+    font-size: 10px;
+    color: rgba(255, 255, 255, 0.42);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.sdp-divider {
+    height: 1px;
+    background: rgba(255, 255, 255, 0.1);
+    margin-bottom: 12px;
+}
+
+.sdp-nearby-title {
+    font-size: 10px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.4);
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    margin-bottom: 6px;
+}
+
+.sdp-tags p {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.55);
+    line-height: 1.6;
+    margin: 0 0 14px;
+}
+
+.sdp-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.sdp-btn-360 {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 10px 8px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: rgba(255, 255, 255, 0.07);
+    color: rgba(255, 255, 255, 0.88);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.18s, border-color 0.18s;
+}
+
+.sdp-btn-360:hover {
+    background: rgba(255, 255, 255, 0.14);
+    border-color: rgba(255, 255, 255, 0.35);
+}
+
+.sdp-btn-book {
+    flex: 1;
+    padding: 10px 8px;
+    border-radius: 10px;
+    border: none;
+    background: #fff;
+    color: #0a0f1a;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.18s, transform 0.12s;
+}
+
+.sdp-btn-book:hover {
+    background: #e8e8e8;
+    transform: scale(1.02);
+}
+
+/* ═══════════════════════════════════════
+   BOOKING FORM
+═══════════════════════════════════════ */
+.sdp-book-wrap {
+    padding-top: 4px;
+}
+
+.sdp-book-head {
+    margin-bottom: 14px;
+}
+
+.sdp-book-title {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 2px;
+}
+
+.sdp-book-unit {
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.4);
+    letter-spacing: 0.04em;
+}
+
+.sdp-book-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.sdp-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.sdp-field label {
+    font-size: 10px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.45);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+.sdp-field input {
+    padding: 9px 11px;
+    border-radius: 9px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.07);
+    color: #fff;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.18s, background 0.18s;
+    width: 100%;
+    box-sizing: border-box;
+    color-scheme: dark;
+}
+
+.sdp-field input::placeholder {
+    color: rgba(255, 255, 255, 0.25);
+}
+
+.sdp-field input:focus {
+    border-color: rgba(255, 255, 255, 0.35);
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.sdp-book-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 4px;
+}
+
+.sdp-book-cancel {
+    flex: 1;
+    padding: 10px;
+    border-radius: 9px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: transparent;
+    color: rgba(255, 255, 255, 0.65);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+.sdp-book-cancel:hover {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.sdp-book-submit {
+    flex: 1.4;
+    padding: 10px;
+    border-radius: 9px;
+    border: none;
+    background: #fff;
+    color: #0a0f1a;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.15s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 38px;
+}
+
+.sdp-book-submit:hover {
+    background: #e8e8e8;
+}
+
+.sdp-book-submit--loading {
+    cursor: not-allowed;
+    opacity: 0.75;
+}
+
+.sdp-spinner {
+    width: 14px;
+    height: 14px;
+    border: 2px solid rgba(0, 0, 0, 0.2);
+    border-top-color: #0a0f1a;
+    border-radius: 50%;
+    animation: sdp-spin 0.7s linear infinite;
+    display: inline-block;
+}
+
+@keyframes sdp-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ═══════════════════════════════════════
+   TOAST
+═══════════════════════════════════════ */
+.sdp-toast {
+    position: fixed;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 20px;
+    border-radius: 14px;
+    background: rgba(8, 12, 22, 0.92);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(34, 197, 94, 0.35);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+    color: #fff;
+    font-family: 'DM Sans', sans-serif;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sdp-toast--show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+    pointer-events: auto;
+}
+
+.sdp-toast-check {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: rgba(34, 197, 94, 0.2);
+    border: 1px solid rgba(34, 197, 94, 0.4);
+    color: #22c55e;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.sdp-toast-title {
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.sdp-toast-sub {
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.5);
+    margin-top: 1px;
+}
+
+/* ═══════════════════════════════════════
+   PANORAMA FULLSCREEN
+═══════════════════════════════════════ */
+.sdp-pano-fullscreen {
+    position: absolute;
+    inset: 0;
+    z-index: 40;
+    overflow: hidden;
+    animation: sdp-in 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sdp-pano-page {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    background: #06090f;
+    font-family: 'DM Sans', sans-serif;
+}
+
+/* Top bar */
+.sdp-pano-topbar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 18px;
+    background: rgba(6, 9, 15, 0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    flex-shrink: 0;
+    z-index: 10;
+}
+
+.sdp-pano-back {
+    padding: 6px 14px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: rgba(255, 255, 255, 0.07);
+    color: rgba(255, 255, 255, 0.8);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.15s;
+}
+
+.sdp-pano-back:hover {
+    background: rgba(255, 255, 255, 0.14);
+}
+
+.sdp-pano-globe {
+    margin-right: 5px;
+    font-size: 15px;
+    opacity: 0.6;
+}
+
+.sdp-pano-topbar-title {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 17px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.85);
+    flex: 1;
+}
+
+.sdp-pano-counter {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.3);
+}
+
+/* Viewer wrapper — PSV needs explicit dimensions */
+.sdp-pano-viewer-wrap {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+    min-height: 0;
+}
+
+/* PSV container — must fill the wrapper */
+.sdp-psv-container {
+    width: 100%;
+    height: 100%;
+}
+
+/* Room badge overlay on top of PSV */
+.sdp-pano-room-badge {
+    position: absolute;
+    bottom: 18px;
+    left: 18px;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: rgba(6, 9, 15, 0.6);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.9);
+    pointer-events: none;
+}
+
+.sdp-pano-room-icon {
+    font-size: 12px;
+    opacity: 0.5;
+}
+
+/* Prev / Next room nav arrows (different from PSV internal controls) */
+.sdp-pano-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 6;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: rgba(6, 9, 15, 0.55);
+    backdrop-filter: blur(8px);
+    color: #fff;
+    font-size: 22px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    line-height: 1;
+    transition: background 0.15s;
+}
+
+.sdp-pano-nav:hover {
+    background: rgba(6, 9, 15, 0.85);
+}
+
+.sdp-pano-nav--l {
+    left: 14px;
+}
+
+.sdp-pano-nav--r {
+    right: 14px;
+}
+
+/* Override PSV navbar to match dark theme */
+.sdp-psv-container .psv-navbar {
+    background: rgba(6, 9, 15, 0.7) !important;
+    backdrop-filter: blur(10px) !important;
+}
+
+/* Thumbnail strip */
+.sdp-pano-strip {
+    display: flex;
+    gap: 8px;
+    padding: 10px 16px;
+    background: rgba(6, 9, 15, 0.98);
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+    flex-shrink: 0;
+    overflow-x: auto;
+}
+
+.sdp-pano-strip::-webkit-scrollbar {
+    display: none;
+}
+
+.sdp-pano-thumb {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 0;
+    flex-shrink: 0;
+}
+
+.sdp-pano-thumb-img-wrap {
+    position: relative;
+    width: 80px;
+    height: 50px;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    transition: border-color 0.2s, transform 0.2s;
+}
+
+.sdp-pano-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.sdp-pano-thumb-360 {
+    position: absolute;
+    bottom: 3px;
+    right: 4px;
+    font-size: 9px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.7);
+    background: rgba(0, 0, 0, 0.5);
+    padding: 1px 4px;
+    border-radius: 3px;
+    letter-spacing: 0.03em;
+}
+
+.sdp-pano-thumb span {
+    font-size: 10px;
+    color: rgba(255, 255, 255, 0.4);
+    white-space: nowrap;
+    transition: color 0.2s;
+    font-family: 'DM Sans', sans-serif;
+}
+
+.sdp-pano-thumb--active .sdp-pano-thumb-img-wrap {
+    border-color: #fff;
+    transform: scale(1.06);
+}
+
+.sdp-pano-thumb--active span {
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.sdp-pano-thumb:hover .sdp-pano-thumb-img-wrap {
+    border-color: rgba(255, 255, 255, 0.4);
+}
+
+/* ── Mobile ── */
+@media (max-width: 767px) {
+    .sdp-panel {
+        top: 12px;
+        right: 12px;
+        left: 12px;
+        width: auto;
+    }
+
+    .sdp-pano-nav {
+        display: none;
+    }
+}
+
+/* ═══════════════════════════════════════
+   PSV LOADER OVERLAY
+═══════════════════════════════════════ */
+.sdp-psv-wrap {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.sdp-psv-loader {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    background: #06090f;
+    pointer-events: none;
+}
+
+.sdp-psv-loader-ring {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.08);
+    border-top-color: rgba(255, 255, 255, 0.6);
+    animation: sdp-spin 0.9s linear infinite;
+}
+
+.sdp-psv-loader-text {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.35);
+    letter-spacing: 0.06em;
+}
