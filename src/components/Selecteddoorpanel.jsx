@@ -24,19 +24,19 @@ const UNIT_DETAILS = {
 const PANORAMA_IMAGES = [
   {
     label: "Living Room",
-    url: "/public/livingRoom.avif",
+    url: "/livingRoom.avif",
   },
   {
     label: "Living Room 2",
-    url: "/public/livingRoom2.avif",
+    url: "/livingRoom2.avif",
   },
   {
     label: "Kitchen",
-    url: "/public/hall.avif",
+    url: "/hall.avif",
   },
   {
     label: "Balcony",
-    url: "/public/balcony.avif",
+    url: "/balcony.avif",
   },
 ];
 
