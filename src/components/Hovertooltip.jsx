@@ -1,5 +1,5 @@
 import { useRef, useState, useEffect } from "react";
-import "./HoverTooltip.css";
+import "./Hovertooltip.css";
 
 const STATUS_COLORS = {
   available: "#22c55e",

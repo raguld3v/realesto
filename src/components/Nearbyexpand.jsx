@@ -1,5 +1,5 @@
 import { useState, useRef } from "react";
-import "./NearbyExpand.css";
+import "./Nearbyexpand.css";
 
 const NEARBY = [
   {
